@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Study & Work Application Form</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode.js/1.4.4/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #e0f7f4 0%, #f0f9f7 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(26, 188, 156, 0.15);
+            max-width: 700px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+            color: white;
+            padding: 50px 30px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .form-header::before {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: white;
+            clip-path: polygon(0 100%, 100% 80%, 100% 100%);
+        }
+
+        .form-header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .form-header p {
+            font-size: 15px;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        .form-body {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e8f5f3;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: #f8fffe;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #1abc9c;
+            box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.1);
+            background: white;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(26, 188, 156, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(26, 188, 156, 0.4);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .success-message {
+            display: none;
+            background: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .form-body.hide {
+            display: none;
+        }
+
+        .qr-container {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        #qrCode {
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .unique-id {
+            background: linear-gradient(135deg, #e0f7f4 0%, #f0f9f7 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+            border-left: 4px solid #1abc9c;
+        }
+
+        .unique-id label {
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .unique-id-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1abc9c;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+            margin: 10px 0;
+        }
+
+        .instructions {
+            background: linear-gradient(135deg, #e0f7f4 0%, #f0f9f7 100%);
+            border-left: 4px solid #1abc9c;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 14px;
+            color: #0d4a42;
+            line-height: 1.6;
+        }
+
+        .instructions h3 {
+            color: #0d4a42;
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+        }
+
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 38px;
+            box-shadow: 0 8px 20px rgba(26, 188, 156, 0.3);
+        }
+
+        .success-message h2 {
+            color: #0d4a42;
+            margin-bottom: 10px;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .success-message p {
+            color: #5a7a75;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .print-button {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+            margin-top: 20px;
+        }
+
+        .print-button:hover {
+            background: linear-gradient(135deg, #7f8c8d 0%, #6c7a7a 100%);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .whatsapp-button {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%) !important;
+        }
+
+        .whatsapp-button:hover {
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4) !important;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+            button {
+                display: none;
+            }
+        }
+
+        .cost-banner {
+            background: linear-gradient(135deg, #e0f7f4 0%, #f0f9f7 100%);
+            border: 2px solid #1abc9c;
+            border-radius: 10px;
+            padding: 14px 15px;
+            margin-bottom: 25px;
+            font-size: 15px;
+            color: #0d4a42;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <h1>Canada Study & Work Program</h1>
+            <p>Complete your application form to get started</p>
+        </div>
+
+        <form id="applicationForm" class="form-body">
+            <div class="cost-banner">
+                🎓 Application Fee: LKR 10,000
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name <span class="required">*</span></label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name <span class="required">*</span></label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Residential Address <span class="required">*</span></label>
+                <input type="text" id="address" name="address" placeholder="Street, City, District" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dob">Date of Birth <span class="required">*</span></label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+                <div class="form-group">
+                    <label for="nationalId">National ID Number <span class="required">*</span></label>
+                    <input type="text" id="nationalId" name="nationalId" placeholder="e.g., 123456789V" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="pathway">Choose Your Pathway <span class="required">*</span></label>
+                <select id="pathway" name="pathway" required>
+                    <option value="">-- Select --</option>
+                    <option value="student">Student Visa</option>
+                    <option value="work">Work Permit</option>
+                    <option value="express-entry">Express Entry</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="course">Course/Program of Interest <span class="required">*</span></label>
+                <input type="text" id="course" name="course" placeholder="e.g., Computer Science, Business Management" required>
+            </div>
+
+            <div class="form-group">
+                <label for="education">Highest Level of Education <span class="required">*</span></label>
+                <select id="education" name="education" required>
+                    <option value="">-- Select --</option>
+                    <option value="olevel">O/Level</option>
+                    <option value="alevel">A/Level</option>
+                    <option value="diploma">Diploma</option>
+                    <option value="degree">Bachelor's Degree</option>
+                    <option value="masters">Master's Degree</option>
+                    <option value="phd">PhD</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="experience">Work Experience (in years) <span class="required">*</span></label>
+                <input type="text" id="experience" name="experience" placeholder="e.g., 5" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Additional Information / Questions</label>
+                <textarea id="message" name="message" placeholder="Tell us anything else we should know..."></textarea>
+            </div>
+
+            <button type="submit">Submit Application</button>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">✓</div>
+            <h2>Application Received!</h2>
+            <p>Thank you for your application. Your unique ID is below.</p>
+
+            <div class="unique-id">
+                <label>Your Application ID:</label>
+                <div class="unique-id-value" id="uniqueId"></div>
+                <small style="color: #7f8c8d;">Save this ID for your records</small>
+            </div>
+
+            <div class="qr-container">
+                <div id="qrCode"></div>
+            </div>
+
+            <div class="instructions">
+                <h3>📸 Next Steps:</h3>
+                <ol>
+                    <li><strong>Screenshot your Application ID and QR Code</strong> - Tap and hold, then select "Save Image"</li>
+                    <li><strong>Keep it safe</strong> - You'll need this to verify your application</li>
+                    <li><strong>Check your email</strong> - We'll send you confirmation with next steps</li>
+                    <li><strong>Complete payment</strong> - LKR 15,000 application fee</li>
+                    <li><strong>Await interview</strong> - We'll contact you within 3-5 business days</li>
+                </ol>
+            </div>
+
+            <button onclick="window.location.href='https://wa.link/w0bhy2'" style="background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);">💬 Chat on WhatsApp</button>
+            <button onclick="window.print()" class="print-button">🖨️ Print This Page</button>
+        </div>
+    </div>
+
+    <script>
+        // Telegram Bot Configuration
+        const TELEGRAM_BOT_TOKEN = '8671386507:AAHwhqkRuMyq1d2-B5CMFqoWoJe7VjOdHYc';
+        const TELEGRAM_CHAT_ID = '7064407203';
+
+        // Function to send data to Telegram
+        async function sendToTelegram(formData) {
+            const message = `
+✅ <b>NEW APPLICATION RECEIVED</b>
+
+<b>Application ID:</b> ${formData.id}
+<b>Submitted:</b> ${formData.submittedAt}
+
+👤 <b>APPLICANT INFO:</b>
+• Name: ${formData.firstName} ${formData.lastName}
+• Email: ${formData.email}
+• Phone: ${formData.phone}
+• Address: ${formData.address}
+• Date of Birth: ${formData.dob}
+• National ID: ${formData.nationalId}
+
+🎓 <b>PROGRAM DETAILS:</b>
+• Pathway: ${formData.pathway}
+• Course: ${formData.course}
+• Education Level: ${formData.education}
+• Work Experience: ${formData.experience} years
+
+💬 Additional Info: ${formData.message || 'N/A'}
+            `;
+
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message,
+                        parse_mode: 'HTML'
+                    })
+                });
+
+                if (response.ok) {
+                    console.log('Data sent to Telegram successfully');
+                } else {
+                    console.log('Failed to send to Telegram');
+                }
+            } catch (error) {
+                console.error('Error sending to Telegram:', error);
+            }
+        }
+
+        document.getElementById('applicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Generate unique ID (format: UKAPP-YYYYMMDD-XXXXX)
+            const date = new Date();
+            const dateStr = date.getFullYear() + 
+                           String(date.getMonth() + 1).padStart(2, '0') + 
+                           String(date.getDate()).padStart(2, '0');
+            const randomStr = Math.random().toString(36).substring(2, 7).toUpperCase();
+            const uniqueId = `UKAPP-${dateStr}-${randomStr}`;
+
+            // Collect form data
+            const formData = {
+                id: uniqueId,
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                dob: document.getElementById('dob').value,
+                nationalId: document.getElementById('nationalId').value,
+                pathway: document.getElementById('pathway').value,
+                course: document.getElementById('course').value,
+                education: document.getElementById('education').value,
+                experience: document.getElementById('experience').value,
+                message: document.getElementById('message').value,
+                submittedAt: new Date().toLocaleString()
+            };
+
+            // Save to localStorage (for your records)
+            let applications = JSON.parse(localStorage.getItem('applications') || '[]');
+            applications.push(formData);
+            localStorage.setItem('applications', JSON.stringify(applications));
+
+            // Send to Telegram Bot
+            sendToTelegram(formData);
+
+            // Display success message
+            document.getElementById('uniqueId').textContent = uniqueId;
+            document.getElementById('applicationForm').classList.add('hide');
+            document.getElementById('successMessage').classList.add('show');
+
+            // Generate QR Code
+            setTimeout(() => {
+                const qrContainer = document.getElementById('qrCode');
+                qrContainer.innerHTML = ''; // Clear previous QR
+                new QRCode(qrContainer, {
+                    text: uniqueId,
+                    width: 200,
+                    height: 200,
+                    colorDark: "#1abc9c",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
